@@ -1,0 +1,11 @@
+const express=require('express')
+const { signup, login, logout, profile, editprofile, editProfile } = require('../controller/Auth')
+const uploads = require('../middlewares/multer')
+const { verifyUser } = require('../middlewares/Auth')
+const Auth_Routes=express.Router()
+Auth_Routes.post('/signup',uploads.single('PhotoUrl'),signup)
+Auth_Routes.post('/login',login)
+Auth_Routes.get('/logout',logout)
+Auth_Routes.get('/profile',verifyUser,profile)
+Auth_Routes.post('/edit_profile/:id',uploads.single('PhotoUrl'),verifyUser,editProfile)
+module.exports=Auth_Routes
